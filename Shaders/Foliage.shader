@@ -18,7 +18,8 @@ Shader "Overgrown/Foliage"
         Cull Off
         Pass
         {
-            Name "Forward" Tags { "LightMode" = "UniversalForward" }
+            Name "Forward"
+            Tags { "LightMode" = "UniversalForward" }
             AlphaToMask On
             HLSLPROGRAM
             #pragma target 4.5
@@ -27,14 +28,15 @@ Shader "Overgrown/Foliage"
             #define PASS_FORWARD
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
-            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #include "Foliage.hlsl"
             ENDHLSL
         }
         Pass
         {
-            Name "ShadowCaster" Tags { "LightMode" = "ShadowCaster" }
-            ZWrite On ColorMask 0
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ColorMask 0
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
@@ -46,25 +48,26 @@ Shader "Overgrown/Foliage"
         }
         Pass
         {
-            Name "DepthOnly" Tags { "LightMode" = "DepthOnly" }
-            ZWrite On ColorMask R
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment fragDepth
-            
             #include "Foliage.hlsl"
             ENDHLSL
         }
         Pass
         {
-            Name "DepthNormals" Tags { "LightMode" = "DepthNormals" }
+            Name "DepthNormals"
+            Tags { "LightMode" = "DepthNormals" }
             ZWrite On
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment fragNormals
-            
             #include "Foliage.hlsl"
             ENDHLSL
         }

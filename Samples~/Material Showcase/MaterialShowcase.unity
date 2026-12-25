@@ -15045,7 +15045,6 @@ MonoBehaviour:
     godRays: 0.9
   sun: {fileID: 128206418}
   noise: {fileID: 2800000, guid: a162f4ad19d941107b5a8346aa967934, type: 3}
-  godRays: {fileID: 2100000, guid: 185dcdb31aced55b592821cd046359d3, type: 2}
   godRaysScreen: {fileID: 579300191}
 --- !u!4 &615488494
 Transform:

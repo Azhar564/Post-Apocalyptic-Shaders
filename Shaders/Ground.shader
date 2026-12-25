@@ -10,8 +10,8 @@ Shader "Overgrown/Ground"
         Cull Back
         Pass
         {
-            Name "Forward" Tags { "LightMode" = "UniversalForward" }
-            
+            Name "Forward"
+            Tags { "LightMode" = "UniversalForward" }
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
@@ -24,8 +24,10 @@ Shader "Overgrown/Ground"
         }
         Pass
         {
-            Name "ShadowCaster" Tags { "LightMode" = "ShadowCaster" }
-            ZWrite On ColorMask 0
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ColorMask 0
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
@@ -36,25 +38,26 @@ Shader "Overgrown/Ground"
         }
         Pass
         {
-            Name "DepthOnly" Tags { "LightMode" = "DepthOnly" }
-            ZWrite On ColorMask R
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment fragDepth
-            
             #include "Ground.hlsl"
             ENDHLSL
         }
         Pass
         {
-            Name "DepthNormals" Tags { "LightMode" = "DepthNormals" }
+            Name "DepthNormals"
+            Tags { "LightMode" = "DepthNormals" }
             ZWrite On
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment fragNormals
-            
             #include "Ground.hlsl"
             ENDHLSL
         }

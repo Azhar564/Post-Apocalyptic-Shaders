@@ -4,7 +4,7 @@ Shader "Overgrown/Ruin"
     {
         [MainTexture] _BaseMap ("Paint", 2D) = "white" {}
         [MainColor] _Color ("Tint", Color) = (1,1,1,1)
-        _Moss ("Moss", Range(0,2)) = 1
+        _Moss ("Moss (below 0: none at all)", Range(-2,2)) = 1
         _Rust ("Rust (vehicles, metal)", Range(0,1)) = 0
         _Grime ("Grime and peeling paint", Range(0,1)) = 1
         [Toggle] _Facade ("Generated facade (vertex paint)", Float) = 0
@@ -17,8 +17,8 @@ Shader "Overgrown/Ruin"
         Cull Off
         Pass
         {
-            Name "Forward" Tags { "LightMode" = "UniversalForward" }
-            
+            Name "Forward"
+            Tags { "LightMode" = "UniversalForward" }
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
@@ -31,8 +31,10 @@ Shader "Overgrown/Ruin"
         }
         Pass
         {
-            Name "ShadowCaster" Tags { "LightMode" = "ShadowCaster" }
-            ZWrite On ColorMask 0
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ColorMask 0
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
@@ -43,25 +45,26 @@ Shader "Overgrown/Ruin"
         }
         Pass
         {
-            Name "DepthOnly" Tags { "LightMode" = "DepthOnly" }
-            ZWrite On ColorMask R
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment fragDepth
-            
             #include "Ruin.hlsl"
             ENDHLSL
         }
         Pass
         {
-            Name "DepthNormals" Tags { "LightMode" = "DepthNormals" }
+            Name "DepthNormals"
+            Tags { "LightMode" = "DepthNormals" }
             ZWrite On
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment fragNormals
-            
             #include "Ruin.hlsl"
             ENDHLSL
         }

@@ -9,20 +9,40 @@ namespace PostApocalypticShaders
     [ExecuteAlways, DefaultExecutionOrder(30)]
     public class WeatheringAnchor : MonoBehaviour
     {
-        [Tooltip("World position and rotation where the weathering was painted")] public Vector3 position; public Quaternion rotation = Quaternion.identity;
+        [Tooltip("World position where the weathering was painted")] public Vector3 position;
+        [Tooltip("World rotation where the weathering was painted")] public Quaternion rotation = Quaternion.identity;
 
         static readonly int Anchor = Shader.PropertyToID("_Anchor"), Anchored = Shader.PropertyToID("_Anchored");
-        Renderer[] parts; MaterialPropertyBlock block; Matrix4x4 last;
 
-        void OnEnable() { parts = GetComponentsInChildren<Renderer>(true); block = new MaterialPropertyBlock(); last = default; }
-        void OnDisable() { if (parts != null) foreach (var r in parts) if (r) r.SetPropertyBlock(null); }
+        Renderer[] parts;
+        MaterialPropertyBlock block;
+        Matrix4x4 last;
+
+        void OnEnable()
+        {
+            parts = GetComponentsInChildren<Renderer>(true);
+            block = new MaterialPropertyBlock();
+            last = default;
+        }
+
+        void OnDisable()
+        {
+            foreach (var part in parts)
+                if (part) part.SetPropertyBlock(null);
+        }
 
         void LateUpdate()
         {
-            var m = Matrix4x4.TRS(position, rotation, Vector3.one) * Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one).inverse; // now -> then
-            if (m == last) return; last = m;
-            block.SetMatrix(Anchor, m); block.SetFloat(Anchored, 1);
-            foreach (var r in parts) if (r && r.sharedMaterial && r.sharedMaterial.HasProperty(Anchored)) r.SetPropertyBlock(block);
+            var original = Matrix4x4.TRS(position, rotation, Vector3.one);
+            var now = Matrix4x4.TRS(transform.position, transform.rotation, Vector3.one);
+            var nowToOriginal = original * now.inverse;
+            if (nowToOriginal == last) return;
+
+            last = nowToOriginal;
+            block.SetMatrix(Anchor, nowToOriginal);
+            block.SetFloat(Anchored, 1);
+            foreach (var part in parts)
+                if (part && part.sharedMaterial && part.sharedMaterial.HasProperty(Anchored)) part.SetPropertyBlock(block);
         }
     }
 }

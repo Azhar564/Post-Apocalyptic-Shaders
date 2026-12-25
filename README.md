@@ -79,9 +79,16 @@ Packages are read-only. To change a material, copy it into your `Assets` folder 
 3. Drag **Overgrowth** from 0 (still in use) to 1 (fully reclaimed), and **Dusk** from 0 (blue noon) to 1 (pink dusk).
 
 - The colours of both moods are in **Noon** and **Evening**. The samples have finished values you can copy.
+- City Mood takes over the sun light. Change its angle, colour and brightness in **Noon** and **Evening**, not on the light itself.
 - Add `WeatheringAnchor` to objects that move, so that their rust moves with them.
 - `Foliage` and `Grass` need meshes built for them. The vertex data they expect is described at the top of `Foliage.hlsl` and `Grass.hlsl`.
 - For the exact look of the samples outside Play mode and in your builds, assign `High_RPAsset` or `Medium_RPAsset` in **Project Settings > Quality**.
+
+## Limits
+
+- Only the main directional light is used. Point lights, spot lights, baked light, light probes and Unity's fog have no effect.
+- VR (single-pass rendering) and the GPU Resident Drawer are not supported.
+- Tested on Linux with OpenGL. The shaders also compile for Direct3D 11 and Vulkan.
 
 ## Quality
 

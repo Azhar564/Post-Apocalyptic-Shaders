@@ -1,6 +1,6 @@
 {
   "name": "com.azhar564.post-apocalyptic-shaders",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Post-Apocalyptic Shaders",
   "description": "Hand-written HLSL shaders for URP that turn a clean city into a stylized overgrown ruin: weathered buildings, ivy, grass, water, sky and god rays. One component controls the whole look.",
   "unity": "6000.3",

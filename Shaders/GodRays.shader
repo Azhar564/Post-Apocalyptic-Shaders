@@ -1,11 +1,17 @@
 // Light shafts from the sun, drawn as one triangle over the whole screen. CityMood.cs switches it off while the sun is out of view.
 Shader "Overgrown/GodRays"
 {
-    Properties { _Strength ("Strength", Range(0,2)) = 0.55 _Length ("Length", Range(0.1,1)) = 0.75 }
+    Properties
+    {
+        _Strength ("Strength, on top of the mood", Range(0,2)) = 1
+        _Length ("Length", Range(0.1,1)) = 0.75
+    }
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent+900" "RenderType" = "Transparent" "IgnoreProjector" = "True" }
-        ZTest Always ZWrite Off Cull Off
+        ZTest Always
+        ZWrite Off
+        Cull Off
         Blend One OneMinusSrcAlpha
         Pass
         {
@@ -19,7 +25,8 @@ Shader "Overgrown/GodRays"
             CBUFFER_START(UnityPerMaterial)
             float _Strength, _Length;
             CBUFFER_END
-            float4 _SunOnScreen; // z: how much the camera faces the sun (CityMood.cs)
+
+            float _GodRays; // strength for this time of day, 0 while the sun is out of view (CityMood.cs)
 
             #define STEPS 16
 
@@ -66,7 +73,7 @@ Shader "Overgrown/GodRays"
                 float aspect = _ScreenParams.x / _ScreenParams.y;
                 float glow = exp(-length((i.sun - uv) * float2(aspect, 1)) * 1.3);
                 float air = lerp(0.18, 1, saturate(LinearEyeDepth(SampleSceneDepth(uv), _ZBufferParams) / 260)); // thin air close by
-                float3 ray = open / total * (_HazeSun + _MainLightColor.rgb * 0.25) * glow * air * _SunOnScreen.z * _Strength;
+                float3 ray = open / total * (_HazeSun + _MainLightColor.rgb * 0.25) * glow * air * _GodRays * _Strength;
                 return float4(ray, saturate(dot(ray, 0.15))); // alpha keeps bright areas from blowing out
             }
             ENDHLSL
