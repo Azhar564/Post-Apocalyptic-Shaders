@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.fbx binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+# Meshes are stored as binary files to keep the package small
+Samples~/**/Meshes/**/*.asset binary
+*.hlsl linguist-language=HLSL

@@ -1,0 +1,33 @@
+{
+  "name": "com.azhar564.post-apocalyptic-shaders",
+  "version": "1.0.0",
+  "displayName": "Post-Apocalyptic Shaders",
+  "description": "Hand-written HLSL shaders for URP that turn a clean city into a stylized overgrown ruin: weathered buildings, ivy, grass, water, sky and god rays. One component controls the whole look.",
+  "unity": "6000.3",
+  "documentationUrl": "https://github.com/Azhar564/Post-Apocalyptic-Shaders#readme",
+  "licensesUrl": "https://github.com/Azhar564/Post-Apocalyptic-Shaders/blob/main/LICENSE.md",
+  "license": "MIT",
+  "keywords": ["shader", "urp", "hlsl", "toon", "stylized", "post-apocalyptic", "overgrown", "foliage", "grass", "water"],
+  "author": {
+    "name": "Azhar564",
+    "url": "https://github.com/Azhar564"
+  },
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Overgrown City",
+      "description": "The demo film: a city crossing is reclaimed by plants while its facades collapse. Buttons switch between Medium and High quality. About 240 MB.",
+      "path": "Samples~/Overgrown City"
+    },
+    {
+      "displayName": "Material Showcase",
+      "description": "Every material on a sphere, ageing from new to overgrown. About 9 MB.",
+      "path": "Samples~/Material Showcase"
+    }
+  ]
+}
