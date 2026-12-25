@@ -6,7 +6,7 @@ Hand-written HLSL shaders for Unity's Universal Render Pipeline (URP). They turn
 
 ![The city being reclaimed](Documentation~/growth.gif)
 
-| Clean city | Reclaimed |
+| Clean city | Grown |
 |---|---|
 | ![Clean city](Documentation~/clean.jpg) | ![Reclaimed city](Documentation~/reclaimed.jpg) |
 | ![Trail bike in the grass](Documentation~/bike.jpg) | ![Dusk](Documentation~/dusk.jpg) |
