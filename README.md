@@ -11,7 +11,7 @@ Hand-written HLSL shaders for Unity's Universal Render Pipeline (URP). They turn
 | ![Clean city](Documentation~/clean.jpg) | ![Reclaimed city](Documentation~/reclaimed.jpg) |
 | ![Trail bike in the grass](Documentation~/bike.jpg) | ![Dusk](Documentation~/dusk.jpg) |
 
-[Watch the full demo video](Documentation~/demo.mp4)
+[Download the full demo video](https://github.com/Azhar564/Post-Apocalyptic-Shaders/raw/main/Documentation~/demo.mp4) (1080p, 30 MB)
 
 ## Install
 
