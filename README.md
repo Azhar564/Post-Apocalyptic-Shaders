@@ -76,7 +76,7 @@ Packages are read-only. To change a material, copy it into your `Assets` folder 
 
 1. Add a **City Mood** component to an empty object. Give it your directional light as **Sun** and the package's `Noise` texture as **Noise**.
 2. Put a material from the package on your model, or make a new one with the `Overgrown/Ruin` shader and set **Moss**, **Rust** and **Grime**.
-3. Drag **Overgrowth** from 0 (still in use) to 1 (fully reclaimed), and **Dusk** from 0 (blue noon) to 1 (pink dusk).
+3. Drag **Overgrowth** from 0 (still in use) to 1 (fully overgrown), and **Dusk** from 0 (blue noon) to 1 (pink dusk).
 
 - The colours of both moods are in **Noon** and **Evening**. The samples have finished values you can copy.
 - City Mood takes over the sun light. Change its angle, colour and brightness in **Noon** and **Evening**, not on the light itself.
@@ -84,11 +84,11 @@ Packages are read-only. To change a material, copy it into your `Assets` folder 
 - `Foliage` and `Grass` need meshes built for them. The vertex data they expect is described at the top of `Foliage.hlsl` and `Grass.hlsl`.
 - For the exact look of the samples outside Play mode and in your builds, assign `High_RPAsset` or `Medium_RPAsset` in **Project Settings > Quality**.
 
-## Limits
+## What it can't do
 
-- Only the main directional light is used. Point lights, spot lights, baked light, light probes and Unity's fog have no effect.
-- VR (single-pass rendering) and the GPU Resident Drawer are not supported.
-- Tested on Linux with OpenGL. The shaders also compile for Direct3D 11 and Vulkan.
+- **Only the sun lights the scene.** Street lamps, torches and other lights you add don't light up these materials. Baked lighting and Unity's fog don't show on them either. The shaders have their own haze instead of fog.
+- **It is not made for VR.** The picture can be wrong or missing in one eye.
+- **It has only been tested on Linux.** It should also work on Windows, but this version has not been tried there yet. Please open an issue if something looks wrong.
 
 ## Quality
 
